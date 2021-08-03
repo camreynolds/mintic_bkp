@@ -21,6 +21,5 @@ public class Main {
 		salida = (int) Aseguradora.liquidarPrestaciones(salario, dias_trabajados);
 		
 		System.out.print("Salida: " + salida);
-	}
-
-}
+	};
+};
