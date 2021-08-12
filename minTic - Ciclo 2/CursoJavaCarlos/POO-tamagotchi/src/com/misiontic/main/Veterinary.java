@@ -6,6 +6,20 @@ public class Veterinary {
 
 	protected Medicine prescibeMedicine (Animal pet) {
 		return null;		
+		
+		/*
+		// CPODIGO SIN COMPLETAR DEL PROFESOR. (ANALIZAR).
+		 
+		int triage =	100 - pet.getHealth()
+						+ (100 - pet.getSleep()) / 10
+						+ (100 - pet.getHungry()) / 10;
+		
+		return medicines.stream()
+				.filter(x -> x.healing > triege)
+				.sorted()
+				.findFirst()
+				.get();
+		*/
 	};
 	
 	//	ListMedicine = Medicine;
