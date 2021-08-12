@@ -1,4 +1,5 @@
 public class Piloto {
+	// ATTRIBUTES.
 	private String name;
 	private int age;
 	

@@ -1,13 +1,19 @@
 package com.misiontic.main;
 
 public class Food {
+	// ATTRIBUTES.
 	private int		calories;
 	
-	public void setCalories(int calories) {
+	
+	// CONSTRUCTOR.	
+	public Food(int calories) {
+		super();
 		this.calories = calories;
 	};
-	
-	public int getCalories() {
-		return calories;
-	};
+
+	// GETTERS.
+	public int getCalories() {return calories;};
+		
+	// SETTERS.
+	public void setCalories(int calories) {	this.calories = calories;};
 };

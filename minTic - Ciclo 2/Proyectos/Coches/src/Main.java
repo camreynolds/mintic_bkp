@@ -1,13 +1,7 @@
 public class Main {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		/*
-		Piloto piloto1 = new Piloto();
-		piloto1.name = "Montoya";
-		piloto1.age = 35;
-		*/
-		
+				
 		Piloto piloto1 = new Piloto("Montoya", 35);
 		Piloto piloto2 = new Piloto("Carlos", 43);
 		

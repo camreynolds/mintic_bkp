@@ -1,12 +1,22 @@
 package com.misiontic.main;
 
 public class Medicine {
+	// ATTRIBUTES.
 	private int		healing;
 	private String	name;
 	
-	public int getHealing() {return healing;};
-	public void setHealing(int healing) {this.healing = healing;};
+	// CONSTRUCTOR.	
+	public Medicine(int healing, String name) {
+		super();
+		this.healing = healing;
+		this.name = name;
+	};
 	
+	// GETTERS.
+	public int getHealing() {return healing;};
 	public String getName() {return name;};
-	public void setName(String name) {this.name = name;};	
+	
+	// SETTERS.
+	public void setHealing(int healing) {this.healing = healing;};
+	public void setName(String name) {this.name = name;};
 };

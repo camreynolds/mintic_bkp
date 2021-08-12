@@ -3,11 +3,11 @@ package com.misiontic.main;
 public class Main {
 
 	public static void main(String[] args) {		
-		
+
 		Animal cat = new Animal(6);
 		Animal dog = new Animal(15);
 		Veterinary veterinary1 = new Veterinary();		
-		Medicine medicine1 = new Medicine();
+		Medicine medicine1 = new Medicine(10, "Dolex");
 				
 		/*
 		cat.setWeight(10);

@@ -1,6 +1,7 @@
 package com.misiontic.main;
 
 public class Animal {	
+	// ATTRIBUTES.
 	private float	weight;
 	private int 	happiness;		//va de 0 a 100, 0 es triste; 100 es feliz.
 	private int		health;			//va de 0 a 100, 0 muerto, 100 muy saludable.
@@ -39,9 +40,6 @@ public class Animal {
 	public boolean getAwake() 	{return awake;};
 	
 	// METHODS.
-		//	Tengo que dar una respuesta cuando termine de comer?
-		//	Yo quiero decir si ya termine de comer
-	
 	protected void eat(Food food) {
 		weight = weight + 2;
 		if(hungry <= food.getCalories()) {
@@ -70,11 +68,7 @@ public class Animal {
 		hungry = hungry + 5;
 	};
 	
-	protected void goToVeterinay() {
-		
-	};
+	protected void goToVeterinay() {};
 	
-	protected void awake() {
-		
-	};
+	protected void awake() {};
 };

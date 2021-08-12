@@ -1,4 +1,5 @@
 public class Coche {
+	// ATTRIBUTES.
 	private String marca;
 	private String modelo;
 	private String color;
@@ -12,7 +13,6 @@ public class Coche {
 		super();
 		this.piloto = piloto;
 	};
-	
 	
 	// GETTERS.
 	public double getDescuento()	{return DESCUENTO;};

@@ -3,7 +3,21 @@ package com.misiontic.main;
 //import java.util.HashSet;
 
 public class Veterinary {
+	// ATTRIBUTES.
+		// AQUÍ VAN LOS ATRIBUTOS/PROPIEDADES DE LA CLASE.
 
+	// CONSTRUCTOR.
+	public void Veterinary() {
+		// AQUÍ VAN LAS SENTENCIAS PARA DEFINIR EL CONSTRUCTOR.
+	};
+	
+	// GETTERS.
+		// AQUÍ VAN LOS GETTERS.
+	
+	// SETTERS.
+		// AQUÍ VAN LOS SETTERS.	
+	
+	// METHODS.
 	protected Medicine prescibeMedicine (Animal pet) {
 		return null;		
 		
