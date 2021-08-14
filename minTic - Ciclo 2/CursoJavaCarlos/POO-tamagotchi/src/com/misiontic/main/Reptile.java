@@ -7,7 +7,7 @@ public class Reptile extends Animal {
 	
 	// INHERITED CONSTRUCTOR.
 	public Reptile(float weight) {
-		super(weight);
+		super(weight, 100); // this(weight, 100); -> También es válido.
 		temperature = 35;
 	};
 	
