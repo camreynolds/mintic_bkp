@@ -9,18 +9,28 @@ public class Animal {
 	private int 	sleep; 			//va de 0 a 100, 0 es muy despierto y 100 es muy somnoliento
 	private boolean awake; 			//Bandera de control.
 	
-	// CONSTRUCTOR.
+	// CONSTRUCTORS.
 	public Animal(float weight) {
 		super();	/* 	
 						Todas las clases en java heredan por defecto siempre de una clase "object" propia de java.
 					 	por ende, al crearse el "cosntructor" aparece la sentencia "super()".
 					*/
-		this.weight = weight;
-		this.happiness = 100;
-		this.health = 100;
-		this.hungry = 0;
-		this.sleep = 0;
-		this.awake = true; 	// Atributo inicializado manualmente.
+		this.weight 	= weight;
+		this.happiness 	= 100;
+		this.health 	= 100;
+		this.hungry 	= 0;
+		this.sleep 		= 0;
+		this.awake 		= true; 	// Atributo inicializado manualmente.
+	};	
+	
+	public Animal(float weight, int happiness) {
+		super();	
+		this.weight 	= weight;
+		this.happiness 	= happiness;
+		this.health 	= 100;
+		this.hungry 	= 0;
+		this.sleep 		= 0;
+		this.awake 		= true; 	// Atributo inicializado manualmente.
 	};	
 	
 	// SETTERS.
@@ -41,34 +51,44 @@ public class Animal {
 	
 	// METHODS.
 	protected void eat(Food food) {
-		weight = weight + 2;
-		if(hungry <= food.getCalories()) {
-			hungry = 0;
-			System.out.println("Estoy demasiado lleno, me voy a enfermar de tanto comer");
-			health = health -2;
-		}else {
-			hungry = hungry - food.getCalories();
+		if(awake) {
+			weight = weight + 2;
+			if(hungry <= food.getCalories()) {
+				hungry = 0;
+				System.out.println("Estoy demasiado lleno, me voy a enfermar de tanto comer");
+				health = health -2;
+			}else {
+				hungry = hungry - food.getCalories();
+			};
+		};
+	};
+	 	
+	protected void sleep() {
+		awake = false;
+		sleep = 0;
+		health = health + 1;
+	};
+	
+	protected boolean isAwake() {
+		return awake = true;
+	};
+	
+	protected void workout() {
+		if(awake) {
+			happiness = happiness + 1;
+			hungry = hungry + 10;
+			health = health + 3;
+			weight = weight - 1;
+			sleep = sleep + 5;
+		};	
+	};
+	protected void play() {
+		if (awake) {
+				sleep = sleep + 5;
+				happiness = happiness + 5;
+				hungry = hungry + 5;
 		};
 	};
 	
-	protected void sleep() {
-		sleep = 100;
-		health = health + 1;
-	};
-	protected void workout() {
-		happiness = happiness + 1;
-		hungry = hungry + 10;
-		health = health + 3;
-		weight = weight - 1;
-		sleep = sleep + 5;
-	};
-	protected void play() {
-		sleep = sleep + 5;
-		happiness = happiness + 5;
-		hungry = hungry + 5;
-	};
-	
 	protected void goToVeterinay() {};
-	
-	protected void awake() {};
 };

@@ -6,6 +6,7 @@ public class Main {
 
 		Animal cat = new Animal(6);
 		Animal dog = new Animal(15);
+		Bird bird = new Bird(2);
 		Veterinary veterinary1 = new Veterinary();		
 		Medicine medicine1 = new Medicine(10, "Dolex");
 				
