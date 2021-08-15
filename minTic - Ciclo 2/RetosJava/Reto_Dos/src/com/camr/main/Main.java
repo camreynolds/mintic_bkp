@@ -1,25 +1,26 @@
 package com.camr.main;
 
 import java.util.Scanner;
-//import java.util.Date;
+import java.util.Date;
 
 public class Main {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+		int resp_liq_prestaciones, resp_liq_seg_social;	
 		Scanner lector = new Scanner(System.in);
-		int salida;
-		
+	
 		System.out.print("Escriba el salario mensual: ");
 		int salario = lector.nextInt();
 		System.out.print("Escriba cantidad de días trabajados: ");
 		int dias_trabajados = lector.nextInt();
 		
 		//lector.close();
+
+		resp_liq_prestaciones = (int) Aseguradora.liquidarPrestaciones(salario, dias_trabajados);
+		System.out.println("Liquidación Prestaciones: " + resp_liq_prestaciones);
 		
-		//System.out.println(Aseguradora.liquidarPrestaciones(salario, dias_trabajados));
-		salida = (int) Aseguradora.liquidarPrestaciones(salario, dias_trabajados);
+		resp_liq_seg_social = (int) Aseguradora.liquidarSegSocial(salario, dias_trabajados);
+		System.out.println("Liquidación Seguradad Social: " + resp_liq_seg_social);
 		
-		System.out.print("Salida: " + salida);
 	};
 };
