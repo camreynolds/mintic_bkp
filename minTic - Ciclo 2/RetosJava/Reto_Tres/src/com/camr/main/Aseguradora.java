@@ -17,7 +17,7 @@ public class Aseguradora {
 	// METHODS.
 	public static double liquidarPrestaciones(Empleado empleado, int dias_trabajados) {
 		
-		double prima_servicios, cesantias, intereses_cesantias, vacaciones, liquidacion; // respuesta;
+		double prima_servicios, cesantias, intereses_cesantias, vacaciones, liquidacion;
 		
 		if(empleado.getSalario() < salario_minimo * 2) {
 			System.out.println("*** Cálculo para salario menor a 2 salarios mínimos. ***");
@@ -37,9 +37,7 @@ public class Aseguradora {
 			liquidacion = prima_servicios + cesantias + intereses_cesantias + vacaciones;
 		};
 		
-		//respuesta = Math.ceil(liquidacion);
 		return liquidacion;	
-		//return respuesta;
 	};
 	
 	public static double liquidarSegSocial(Empleado empleado, int dias_trabajados) {
@@ -59,13 +57,13 @@ public class Aseguradora {
 		
 		if(empleado.getSalario() < salario_minimo * 2) {
 			total_devengado 	= empleado.getSalario() + auxilio_transporte;
-			aporte_salud 		= ( (empleado.getSalario() * porc_salud_pension) / dias_mes ) * dias_trabajados;
-			aporte_pension 		= ( (empleado.getSalario() * porc_salud_pension) / dias_mes ) * dias_trabajados;
-			total_nomina 		= total_devengado + aporte_salud + aporte_pension; 
+			aporte_salud 		= (empleado.getSalario() * (porc_salud_pension * 2) ) / dias_mes * dias_trabajados;
+			aporte_pension 	= (empleado.getSalario() * porc_salud_pension) / dias_mes  * dias_trabajados;
+			total_nomina 		= total_devengado + aporte_salud + aporte_pension;
 		}else {
 			total_devengado 	= empleado.getSalario();
-			aporte_salud 		= ( (empleado.getSalario() * porc_salud_pension) / dias_mes ) * dias_trabajados;
-			aporte_pension 		= ( (empleado.getSalario() * porc_salud_pension) / dias_mes ) * dias_trabajados;
+			aporte_salud 		= (empleado.getSalario() * porc_salud_pension) / dias_mes  * dias_trabajados;
+			aporte_pension 		= (empleado.getSalario() * porc_salud_pension) / dias_mes  * dias_trabajados;
 			total_nomina 		= total_devengado + aporte_salud + aporte_pension;
 		};
 		
@@ -73,12 +71,14 @@ public class Aseguradora {
 	};
 
 	public static double liquidarParafiscales(Empleado empleado, int dias_trabajados) {
+		
 		double aporte_caja_comp_familiar, aporte_icbf, aporte_sena, total_parafiscales;
 		
 		aporte_caja_comp_familiar 	= ( ((empleado.getSalario() * porc_caja_comp_familiar) / dias_mes) * dias_trabajados );
 		aporte_icbf 				= ( ((empleado.getSalario() * porc_icbf) / dias_mes) * dias_trabajados );
 		aporte_sena 				= ( ((empleado.getSalario() * porc_sena) / dias_mes) * dias_trabajados );
 		total_parafiscales			= aporte_caja_comp_familiar + aporte_icbf + aporte_sena;
+		
 		
 		return total_parafiscales;
 	};
