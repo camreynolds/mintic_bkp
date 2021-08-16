@@ -1,26 +1,31 @@
 package com.camr.main;
 
-import java.util.Scanner;
-import java.util.Date;
+//import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
 
 	public static void main(String[] args) {
-		int resp_liq_prestaciones, resp_liq_seg_social;	
-		Scanner lector = new Scanner(System.in);
-	
-		System.out.print("Escriba el salario mensual: ");
-		int salario = lector.nextInt();
-		System.out.print("Escriba cantidad de días trabajados: ");
-		int dias_trabajados = lector.nextInt();
+		double resp_liq_prestaciones, resp_liq_seg_social, resp_liq_nomina, resp_liq_parafiscales; 
+		int dias_trabajados;	
+		ArrayList<Empleado> empleados = new ArrayList<Empleado>();
+		//Scanner lector = new Scanner(System.in);
 		
-		//lector.close();
-
-		resp_liq_prestaciones = (int) Aseguradora.liquidarPrestaciones(salario, dias_trabajados);
-		System.out.println("Liquidación Prestaciones: " + resp_liq_prestaciones);
+		Empleado empleado = new Empleado("Sara" , 1810050);
+		dias_trabajados = 152;
 		
-		resp_liq_seg_social = (int) Aseguradora.liquidarSegSocial(salario, dias_trabajados);
-		System.out.println("Liquidación Seguradad Social: " + resp_liq_seg_social);
+		empleados.add(empleado);
+		
+		resp_liq_prestaciones 	= Aseguradora.liquidarPrestaciones(empleado, dias_trabajados);
+		resp_liq_seg_social		= Aseguradora.liquidarSegSocial(empleado, dias_trabajados);
+		resp_liq_nomina			= Aseguradora.liquidarNomina(empleado, dias_trabajados);
+		resp_liq_parafiscales	= Aseguradora.liquidarParafiscales(empleado, dias_trabajados);
+		
+		System.out.println("Nombre del empleado(a): 			" + empleados.get(0).getNombre());
+		System.out.println("Liquidación prestaciones sociales: 	" + String.format("%.2f",resp_liq_prestaciones));
+		System.out.println("Liquidación seguro social: 			" + String.format("%.2f", resp_liq_seg_social));
+		System.out.println("Liquidación nomina: 				" + String.format("%.2f", resp_liq_nomina));
+		System.out.println("Liquidación parafiscales: 			" + String.format("%.2f", resp_liq_parafiscales));
 		
 	};
 };
