@@ -1,3 +1,12 @@
-/minTic - Ciclo 2/RetosJava/Reto_Cuatro/Reto_4/nbproject/private/
-/minTic - Ciclo 2/RetosJava/Reto_Cuatro/Reto_4/build/
-/minTic - Ciclo 2/RetosJava/Reto_Cuatro/Reto_4/dist/
+node_modules/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+dist/
+build/
